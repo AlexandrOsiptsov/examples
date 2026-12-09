@@ -1,0 +1,25 @@
+# Форматирование кода: clang-format.
+
+# Проверяется скриптом (CI и локально одинаково, только файлы лаб src/<...>/):
+#   ./.github/ci/fmt.sh            # проверить
+#   FIX=1 ./.github/ci/fmt.sh      # исправить
+#
+# Справочник по всем опциям:
+# https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+
+BasedOnStyle: Google
+
+# 4 пробела, табы не используем
+IndentWidth: 4
+UseTab: Never
+
+# Максимальная длина строки:
+ColumnLimit: 100
+
+# Указатели/ссылки прижимаем к типу: int* p, a& b — а не «как придётся»
+DerivePointerAlignment: false
+PointerAlignment: Left
+
+# Блоки #include не склеиваем и не переносим между блоками:
+# #include "мой_заголовок.h" должен оставаться на своём месте
+IncludeBlocks: Preserve

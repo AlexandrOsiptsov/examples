@@ -1,0 +1,74 @@
+name: Code checks (build + clang-format + clang-tidy)
+
+# Автопроверки кода лаб по C/C++:
+#   * сборка (gcc/g++)
+#   * форматирование (clang-format, конфиг .clang-format в корне)
+#   * статический анализ (clang-tidy, конфиг .clang-tidy в корне)
+
+# Все три проверки запускают скрипты .github/ci/, поэтому локальный запуск даёт
+# ровно тот же результат, что и CI:
+#   .github/ci/build.sh [директория]
+#   .github/ci/fmt.sh   [директория]   # FIX=1 — форматировать на месте
+#   .github/ci/tidy.sh  [директория]
+
+# Версии тулчейна зафиксированы ниже (GCC_VERSION / CLANG_VERSION) и доставляются через apt
+
+on:
+  push:
+    branches:
+      - "lab-*"
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: C/C++ checks
+    runs-on: ubuntu-latest
+
+    env:
+      GCC_VERSION: "13"
+      CLANG_VERSION: "18"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Установка тулчейна (gcc-$GCC_VERSION, clang-$CLANG_VERSION)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            "gcc-$GCC_VERSION" "g++-$GCC_VERSION" \
+            "clang-format-$CLANG_VERSION" "clang-tidy-$CLANG_VERSION"
+
+      - name: Версии тулчейна
+        run: |
+          gcc-$GCC_VERSION --version | head -n1
+          g++-$GCC_VERSION --version | head -n1
+          clang-format-$CLANG_VERSION --version
+          clang-tidy-$CLANG_VERSION --version | head -n2
+
+      - name: Проверка форматирования (clang-format)
+        env:
+          CLANG_FORMAT: clang-format-${{ env.CLANG_VERSION }}
+        run: ./.github/ci/fmt.sh
+
+      - name: Проверка сборки (gcc/g++)
+        env:
+          CC: gcc-${{ env.GCC_VERSION }}
+          CXX: g++-${{ env.GCC_VERSION }}
+        run: ./.github/ci/build.sh
+
+      - name: Статический анализ (clang-tidy)
+        env:
+          TIDY: clang-tidy-${{ env.CLANG_VERSION }}
+        run: ./.github/ci/tidy.sh
