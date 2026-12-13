@@ -140,3 +140,38 @@ _**Классический**_ процесс компиляции состои�
 ./main
 > Hello, C++!
 ```
+
+## Что есть языки C/C++?
+
+Как уже было обозначено, языки C/C++ это не конкретные программы, а текстовые спецификации (стандарты ISO - International Standarts Organization), описывающие правила синтаксиса, поведение кода и наборы готовых функций. 
+
+Компиляторы и прилагающиеся к ним библиотеки (уже реализованные и скомпилированные стандартные готовые функции и модули) - это лишь отдельные программы от разных разработчиков, написанные по этим правилам.
+
+
+## Что такое стандартная библиотека?
+
+Это набор готовых типов, функций и алгоритмов, который по стандарту обязан поставляться вместе с любым компилятором языка:
+
+• В C (C Standard Library): Базовые вещи — ввод/вывод (`printf`), работа с памятью (`malloc`, `free`, ...), строками (`strlen`, `strcpy`, ...) и математикой (`cos`, `sqrt`, ...).
+
+• В C++ (C++ Standard Library): Включает в себя библиотеку C, а также контейнеры (`std::vector`, `std::map`), умные указатели (`std::unique_ptr`), потоки и алгоритмы сортировки. Часто её по привычке называют **_STL_** (Standard Template Library), хотя, вообще говоря, STL — это лишь её часть.
+
+
+## Компиляторы
+
+В мире C/C++ нет единственного эталонного компилятора. Помимо большого числа разных реализаций, существует устоявшаяся "большая тройка" индустриальных лидеров, которые стараются максимально точно следовать стандартам ISO:
+
+| **Платформа** | **Компилятор** | **Стандартная библиотека C++** | **Стандартная библиотека C** |
+|---|---|---|---|
+| **Linux / Open Source** | _**gcc/g++**_ (GNU Compiler Collection) — [open source](https://github.com/gcc-mirror/gcc) | _**libstdc++**_ — [open source](https://github.com/gcc-mirror/gcc/tree/master/libstdc%2B%2B-v3) | **glibc** — [open source](https://github.com/bminor/glibc) |
+| **macOS / FreeBSD / Google** | _**Clang**_ (LLVM) — [open source](https://github.com/llvm/llvm-project/tree/main/clang) | _**libc++**_ — [open source](https://github.com/llvm/llvm-project/tree/main/libcxx) | _**musl**_ — [open source](https://github.com/hadean-mirrors/musl) / _**Apple libSystem**_ — [частично открытая](https://github.com/apple-oss-distributions/Libsystem) |
+| **Windows** | _**MSVC**_ (MicroSoft Visual C/C++) — закрытый (проприетарный) | _**Microsoft STL**_ — [open source](https://github.com/microsoft/STL) | _**UCRT**_ (Universal C RunTime) — закрытый (проприетарный) |
+
+## Системы сборки
+
+pass
+
+## Среды разработки
+
+pass
+
