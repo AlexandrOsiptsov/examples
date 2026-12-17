@@ -1,0 +1,25 @@
+{
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "VSCode Dark Modern"
+  },
+  "base_keymap": "VSCode",
+  "autosave": "on_focus_change",
+  "cli_default_open_behavior": "existing_window",
+  "languages": {
+    "C++": {
+      "format_on_save": "on",
+      "tab_size": 4
+    }
+  },
+  "lsp": {
+      "clangd": {
+        "binary": {
+          "arguments": [
+            "--function-arg-placeholders=0"
+          ]
+        }
+      }
+    }
+}

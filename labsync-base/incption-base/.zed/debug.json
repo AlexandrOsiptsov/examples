@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Debug current file",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build/debug/$ZED_STEM",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "compile current file (debug)"
+  },
+  {
+    "label": "Debug app",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build/debug/app",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "build app (debug)"
+  }
+]

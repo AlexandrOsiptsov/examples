@@ -6,9 +6,6 @@
 *.a
 *.lib
 
-# Скомпилированные бинарники (у студенческих исполняемых файлов обычно нет
-# расширения — локально собирайте через .github/ci/build.sh, он пишет
-# артефакты вне дерева репозитория)
 *.out
 *.exe
 *.dll
@@ -24,7 +21,7 @@ core.[0-9]*
 *.dSYM/
 *.gdb_history
 
-# Каталоги сборочных систем и кэшей (если лаба перейдёт на CMake и т.п.)
+# Каталоги сборочных систем и кэшей
 build/
 out/
 cmake-build-*/
@@ -40,6 +37,24 @@ compile_commands.json
 .idea/
 *.swp
 *~
+
+# CLion
+CMakeLists.txt
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+Debug/
+Release/
+x64/
+Win32/
+*.exp
+*.iobj
+*.ipdb
+
 
 # ОС
 .DS_Store
